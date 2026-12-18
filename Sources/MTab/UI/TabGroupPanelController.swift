@@ -189,10 +189,32 @@ final class TabGroupPanelController: NSObject, NSWindowDelegate {
         panel.miniaturize(nil)
     }
 
+    func fadeOutForActiveMinimize() {
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = 0.14
+            panel.animator().alphaValue = 0
+            backdropPanel.animator().alphaValue = 0
+        }, completionHandler: { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, self.group.isMinimized else {
+                    self?.panel.alphaValue = 1
+                    self?.backdropPanel.alphaValue = 1
+                    return
+                }
+                self.panel.orderOut(nil)
+                self.backdropPanel.orderOut(nil)
+                self.panel.alphaValue = 1
+                self.backdropPanel.alphaValue = 1
+            }
+        })
+    }
+
     func deminiaturize() {
         if panel.isMiniaturized {
             panel.deminiaturize(nil)
         }
+        panel.alphaValue = 1
+        backdropPanel.alphaValue = 1
         syncLayout(elevateToFloating: group.isPinnedOnTop, reorderAboveActive: true)
     }
 

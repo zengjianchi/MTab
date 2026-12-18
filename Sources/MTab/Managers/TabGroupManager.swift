@@ -136,12 +136,24 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     public func minimizeGroup(id: UUID) {
         guard let group = groups.first(where: { $0.id == id }) else { return }
         group.isMinimized = true
-        for tab in group.tabs {
-            if let ax = tab.axElement, !AccessibilityService.isMinimized(ax) {
-                AccessibilityService.setMinimized(true, of: ax)
+        isSwitchingTabUntil = Date().addingTimeInterval(0.45)
+        suppressAXSyncUntil[group.id] = Date().addingTimeInterval(0.45)
+
+        if group.tabs.isEmpty {
+            panelControllers[id]?.miniaturize()
+            return
+        }
+
+        // Keep inactive tabs parked in the corner (no Dock clutter),
+        // and minimize only the active window so macOS plays a natural full-window minimize animation
+        // while MTab's chrome fades out cleanly.
+        if let active = group.activeTab {
+            parkInactiveTabsInCorner(in: group, keeping: active)
+            if let activeAX = active.axElement, !AccessibilityService.isMinimized(activeAX) {
+                AccessibilityService.setMinimized(true, of: activeAX)
             }
         }
-        panelControllers[id]?.miniaturize()
+        panelControllers[id]?.fadeOutForActiveMinimize()
     }
 
     public func restoreGroup(id: UUID) {
@@ -512,9 +524,17 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
             forName: NSWorkspace.didActivateApplicationNotification,
             object: nil,
             queue: .main
-        ) { [weak self] _ in
+        ) { [weak self] notification in
+            let activatedPID = (notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.processIdentifier
             Task { @MainActor [weak self] in
-                self?.syncFocusFromSystem()
+                guard let self else { return }
+                self.syncFocusFromSystem(fromActivation: true)
+                if let activatedPID,
+                   self.groups.contains(where: { $0.isMinimized && $0.activeTab?.pid == activatedPID }) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { [weak self] in
+                        self?.syncFocusFromSystem(fromActivation: true)
+                    }
+                }
             }
         }
     }
@@ -604,11 +624,17 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         }
     }
 
-    private func syncFocusFromSystem() {
+    private func syncFocusFromSystem(fromActivation: Bool = false) {
         guard !isDraggingExternalWindow, Date() >= isSwitchingTabUntil else { return }
 
         if let focused = AccessibilityService.focusedWindow() {
             if let matchedGroup = groups.first(where: { $0.contains(cgWindowID: focused.cgWindowID) }) {
+                if matchedGroup.isMinimized {
+                    if fromActivation {
+                        restoreGroup(id: matchedGroup.id)
+                    }
+                    return
+                }
                 lastFocusedGroupID = matchedGroup.id
                 if matchedGroup.activeTab?.cgWindowID != focused.cgWindowID,
                    let tab = matchedGroup.tabs.first(where: { $0.cgWindowID == focused.cgWindowID }) {
