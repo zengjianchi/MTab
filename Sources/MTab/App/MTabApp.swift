@@ -19,6 +19,11 @@ final class MTabAppDelegate: NSObject, NSApplicationDelegate {
         setupMainMenu()
         setupStatusBar()
         manager.start()
+
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            await self?.manager.checkForUpdates(interactive: false)
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -66,6 +71,8 @@ final class MTabAppDelegate: NSObject, NSApplicationDelegate {
         mainMenu.addItem(appMenuItem)
 
         let appMenu = NSMenu(title: "MTab")
+        appMenu.addItem(withTitle: "检查更新…", action: #selector(checkForUpdatesMenuAction), keyEquivalent: "")
+        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "退出 MTab", action: #selector(quitApp), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
 
@@ -145,6 +152,15 @@ extension MTabAppDelegate: NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        let checkUpdate = NSMenuItem(
+            title: manager.updateMenuTitle,
+            action: #selector(checkForUpdatesMenuAction),
+            keyEquivalent: ""
+        )
+        checkUpdate.target = self
+        checkUpdate.isEnabled = !manager.isCheckingUpdate
+        menu.addItem(checkUpdate)
+
         let quit = NSMenuItem(title: "退出 MTab", action: #selector(quitApp), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
@@ -170,6 +186,12 @@ extension MTabAppDelegate: NSMenuDelegate {
         guard let id = sender.representedObject as? UUID,
               let group = manager.groups.first(where: { $0.id == id }) else { return }
         manager.focusGroup(group)
+    }
+
+    @objc private func checkForUpdatesMenuAction() {
+        Task { [weak self] in
+            await self?.manager.checkForUpdates(interactive: true)
+        }
     }
 
     @objc private func quitApp() {

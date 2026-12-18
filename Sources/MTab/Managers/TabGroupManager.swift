@@ -10,6 +10,9 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     @Published public var groups: [TabGroup] = []
     @Published public var hasAccessibilityPermission: Bool = false
     @Published public var isDraggingExternalWindow: Bool = false
+    @Published public var availableUpdate: ReleaseInfo?
+    @Published public var isCheckingUpdate: Bool = false
+    @Published public var isInstallingUpdate: Bool = false
 
     public var lastFocusedGroupID: UUID?
 
@@ -27,6 +30,8 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     private var workspaceObserver: NSObjectProtocol?
 
     private var permissionWindowController: PermissionWindowController?
+    private var updateProgressWindowController: UpdateProgressWindowController?
+    private var updateInstallTask: Task<Void, Never>?
     private lazy var mergeOverlay = MergeTargetOverlayController()
 
     public init() {
@@ -1015,5 +1020,205 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
             }
         }
         return nil
+    }
+
+    public var isUpdateBusy: Bool {
+        isCheckingUpdate || isInstallingUpdate
+    }
+
+    public var updateMenuTitle: String {
+        if isInstallingUpdate {
+            return "正在下载更新…"
+        }
+        if let availableUpdate {
+            return "发现新版本 v\(availableUpdate.version)…"
+        }
+        if isCheckingUpdate {
+            return "正在检查更新…"
+        }
+        return "检查更新… (v\(UpdateService.currentAppVersion))"
+    }
+
+    public func checkForUpdates(interactive: Bool) async {
+        if isInstallingUpdate {
+            if interactive {
+                updateProgressWindowController?.showWindow(nil)
+                updateProgressWindowController?.window?.makeKeyAndOrderFront(nil)
+                NSApp.activate()
+            }
+            return
+        }
+        guard !isCheckingUpdate else { return }
+        isCheckingUpdate = true
+        defer { isCheckingUpdate = false }
+
+        do {
+            let result = try await UpdateService.checkForUpdates()
+            switch result {
+            case .updateAvailable(let current, let latest):
+                availableUpdate = latest
+                if interactive {
+                    showUpdateAvailableAlert(current: current, latest: latest)
+                }
+            case .upToDate(let current):
+                availableUpdate = nil
+                if interactive {
+                    showUpdateInfoAlert(
+                        title: "已是最新版本",
+                        message: "当前 MTab v\(current) 已经是最新版本。"
+                    )
+                }
+            }
+        } catch {
+            if interactive {
+                showUpdateErrorAlert(
+                    title: "检查更新失败",
+                    message: "无法连接到 GitHub Releases，请检查网络或手动前往发布页查看。",
+                    releaseURL: UpdateService.releasesPageURL
+                )
+            }
+        }
+    }
+
+    private func showUpdateAvailableAlert(current: String, latest: ReleaseInfo) {
+        NSApp.activate()
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = "发现新版本 \(latest.tagName)"
+        let trimmedNotes = latest.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        let notesPreview = trimmedNotes.isEmpty ? "" : "\n\n更新内容：\n\(String(trimmedNotes.prefix(400)))"
+        alert.informativeText = "当前版本：v\(current)\n最新版本：v\(latest.version)\(notesPreview)"
+        if latest.autoInstallURL != nil {
+            alert.addButton(withTitle: "立即更新")
+            alert.addButton(withTitle: "打开发布页")
+            alert.addButton(withTitle: "暂不更新")
+        } else {
+            alert.addButton(withTitle: "前往下载")
+            alert.addButton(withTitle: "暂不更新")
+        }
+
+        let response = alert.runModal()
+        if latest.autoInstallURL != nil {
+            if response == .alertFirstButtonReturn {
+                startInAppUpdate(for: latest)
+            } else if response == .alertSecondButtonReturn {
+                NSWorkspace.shared.open(latest.releaseURL)
+            }
+        } else if response == .alertFirstButtonReturn {
+            NSWorkspace.shared.open(latest.releaseURL)
+        }
+    }
+
+    private func startInAppUpdate(for release: ReleaseInfo) {
+        guard !isInstallingUpdate, let assetURL = release.autoInstallURL else { return }
+        isInstallingUpdate = true
+
+        let progressController = UpdateProgressWindowController(version: release.version)
+        progressController.state.statusText = "正在下载 MTab v\(release.version)…"
+        progressController.state.progress = nil
+        progressController.state.detailText = "正在连接…"
+        progressController.onCancel = { [weak self] in
+            self?.updateInstallTask?.cancel()
+        }
+        updateProgressWindowController = progressController
+        progressController.showWindow(nil)
+        progressController.window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+
+        updateInstallTask = Task { [weak self] in
+            guard let self else { return }
+            var stagingDir: URL?
+            var handedOffToUpdater = false
+
+            defer {
+                if !handedOffToUpdater, let stagingDir {
+                    try? FileManager.default.removeItem(at: stagingDir)
+                }
+                self.updateProgressWindowController?.close()
+                self.updateProgressWindowController = nil
+                self.updateInstallTask = nil
+                self.isInstallingUpdate = false
+            }
+
+            do {
+                let targetAppURL = UpdateService.targetInstallURL()
+                let targetParent = targetAppURL.deletingLastPathComponent()
+                guard FileManager.default.isWritableFile(atPath: targetParent.path) else {
+                    throw UpdateInstallerError.targetNotWritable(targetParent.path)
+                }
+
+                let tempDir = try UpdateService.makeStagingDirectory()
+                stagingDir = tempDir
+
+                let filename = assetURL.lastPathComponent.isEmpty ? "MTab-update.zip" : assetURL.lastPathComponent
+                let archiveURL = tempDir.appendingPathComponent(filename)
+                let downloader = UpdateDownloader()
+                let progressState = progressController.state
+
+                _ = try await downloader.download(from: assetURL, to: archiveURL) { progress in
+                    Task { @MainActor in
+                        progressState.progress = progress.fractionCompleted
+                        progressState.detailText = Self.formatDownloadProgress(progress)
+                    }
+                }
+
+                try Task.checkCancellation()
+
+                progressController.state.canCancel = false
+                progressController.state.progress = nil
+                progressController.state.statusText = "正在解压并安装…"
+                progressController.state.detailText = "即将自动重启 MTab"
+
+                let preparedAppURL = try await UpdateService.prepareAppBundle(fromArchive: archiveURL, stagingDir: tempDir)
+                try UpdateService.launchReplaceAndRelaunch(
+                    preparedAppURL: preparedAppURL,
+                    targetAppURL: targetAppURL,
+                    stagingDir: tempDir
+                )
+                handedOffToUpdater = true
+                NSApp.terminate(nil)
+            } catch is CancellationError {
+                // User cancelled download; cleanup happens in defer.
+            } catch {
+                showUpdateErrorAlert(
+                    title: "自动更新失败",
+                    message: error.localizedDescription,
+                    releaseURL: release.releaseURL
+                )
+            }
+        }
+    }
+
+    private static func formatDownloadProgress(_ progress: UpdateDownloadProgress) -> String {
+        let received = ByteCountFormatter.string(fromByteCount: progress.receivedBytes, countStyle: .file)
+        if progress.totalBytes > 0, let fraction = progress.fractionCompleted {
+            let total = ByteCountFormatter.string(fromByteCount: progress.totalBytes, countStyle: .file)
+            let percent = Int((fraction * 100).rounded())
+            return "\(percent)%（\(received) / \(total)）"
+        }
+        return "已下载 \(received)"
+    }
+
+    private func showUpdateInfoAlert(title: String, message: String) {
+        NSApp.activate()
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = title
+        alert.informativeText = message
+        alert.addButton(withTitle: "好")
+        alert.runModal()
+    }
+
+    private func showUpdateErrorAlert(title: String, message: String, releaseURL: URL) {
+        NSApp.activate()
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = title
+        alert.informativeText = message
+        alert.addButton(withTitle: "打开发布页")
+        alert.addButton(withTitle: "关闭")
+        if alert.runModal() == .alertFirstButtonReturn {
+            NSWorkspace.shared.open(releaseURL)
+        }
     }
 }

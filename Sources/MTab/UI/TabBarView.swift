@@ -500,6 +500,15 @@ struct TabBarView: View {
 
             Divider()
 
+            Button(manager.updateMenuTitle) {
+                Task {
+                    await manager.checkForUpdates(interactive: true)
+                }
+            }
+            .disabled(manager.isCheckingUpdate)
+
+            Divider()
+
             Button("解散标签组", role: .destructive) {
                 manager.disbandGroup(id: group.id)
             }
