@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
 CONFIG="${1:-release}"
+APP_VERSION="${2:-1.0.0}"
 APP_NAME="MTab"
 BUNDLE_DIR="$ROOT_DIR/dist/${APP_NAME}.app"
 CONTENTS_DIR="$BUNDLE_DIR/Contents"
@@ -12,8 +13,11 @@ MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
 ICONSET_DIR="$ROOT_DIR/dist/${APP_NAME}.iconset"
 ICNS_PATH="$RESOURCES_DIR/AppIcon.icns"
+ZIP_PATH="$ROOT_DIR/dist/${APP_NAME}-${APP_VERSION}-macOS.zip"
+DMG_PATH="$ROOT_DIR/dist/${APP_NAME}-${APP_VERSION}-macOS.dmg"
+DMG_STAGING="$ROOT_DIR/dist/dmg_staging"
 
-echo "==> Building MTab ($CONFIG)..."
+echo "==> Building MTab ($CONFIG, v$APP_VERSION)..."
 swift build -c "$CONFIG"
 
 BIN_PATH="$(swift build -c "$CONFIG" --show-bin-path)/${APP_NAME}"
@@ -23,7 +27,7 @@ if [[ ! -f "$BIN_PATH" ]]; then
 fi
 
 echo "==> Assembling ${APP_NAME}.app at $BUNDLE_DIR..."
-rm -rf "$BUNDLE_DIR" "$ICONSET_DIR"
+rm -rf "$BUNDLE_DIR" "$ICONSET_DIR" "$ZIP_PATH" "$DMG_PATH" "$DMG_STAGING"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 cp "$BIN_PATH" "$MACOS_DIR/${APP_NAME}"
@@ -48,7 +52,7 @@ fi
 iconutil -c icns "$ICONSET_DIR" -o "$ICNS_PATH"
 rm -rf "$ICONSET_DIR"
 
-cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
+cat > "$CONTENTS_DIR/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -70,7 +74,7 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.1.0</string>
+    <string>${APP_VERSION}</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>LSMinimumSystemVersion</key>
@@ -85,7 +89,7 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 </plist>
 EOF
 
-SIGN_IDENTITY="$(security find-identity -v -p codesigning | awk -F'"' '/Apple Development:/ {print $2; exit}')"
+SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development:/ {print $2; exit}' || true)"
 if [[ -n "$SIGN_IDENTITY" ]]; then
   echo "==> Signing ${APP_NAME}.app with $SIGN_IDENTITY..."
   codesign --force --deep --sign "$SIGN_IDENTITY" "$BUNDLE_DIR"
@@ -94,5 +98,17 @@ else
   codesign --force --deep --sign - "$BUNDLE_DIR"
 fi
 
-echo "==> Done! Launch with:"
-echo "    open \"$BUNDLE_DIR\""
+echo "==> Packaging ZIP ($ZIP_PATH)..."
+ditto -c -k --sequesterRsrc --keepParent "$BUNDLE_DIR" "$ZIP_PATH"
+
+echo "==> Packaging DMG ($DMG_PATH)..."
+mkdir -p "$DMG_STAGING"
+ditto "$BUNDLE_DIR" "$DMG_STAGING/${APP_NAME}.app"
+ln -s /Applications "$DMG_STAGING/Applications"
+hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_STAGING" -ov -format UDZO "$DMG_PATH" >/dev/null
+rm -rf "$DMG_STAGING"
+
+echo "==> Done!"
+echo "    App: $BUNDLE_DIR"
+echo "    ZIP: $ZIP_PATH"
+echo "    DMG: $DMG_PATH"

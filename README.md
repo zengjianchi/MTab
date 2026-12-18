@@ -39,7 +39,21 @@
 
 ---
 
-## 环境要求与构建
+## 安装使用
+
+### 方式一：从 GitHub Releases 下载（推荐）
+
+1. 前往仓库右侧 **Releases** 页面下载最新的 `MTab-1.0.0-macOS.dmg`（或 `.zip`）。
+2. 双击 `.dmg` 将 `MTab.app` 拖入 **应用程序（Applications）** 文件夹。
+3. 由于开源发布包未经过 Apple 公证，首次打开如提示“无法验证开发者”，请在终端运行一次：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/MTab.app
+   ```
+   然后即可正常打开使用。
+
+---
+
+## 环境要求与源码构建
 
 - **系统要求**：macOS 14.0+（Apple Silicon / Intel）
 - **工具链**：Xcode 15+ / Swift 5.10+
@@ -50,11 +64,11 @@
 swift test
 ```
 
-### 2. 打包 `.app` 并安装
+### 2. 打包 `.app`、`.dmg` 与 `.zip`
 
 ```bash
 chmod +x scripts/build_app.sh
-./scripts/build_app.sh release
+./scripts/build_app.sh release 1.0.0
 
 # 安装到应用程序目录
 rm -rf /Applications/MTab.app
