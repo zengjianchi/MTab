@@ -16,6 +16,8 @@ public final class TabItem: Identifiable, ObservableObject {
     @Published public var icon: NSImage?
     /// The window's original size (kept intact when switching tabs).
     @Published public var size: CGSize
+    /// Unread badge label mirrored from the app's macOS Dock icon (e.g. "1", "99+").
+    @Published public var badgeLabel: String?
 
     public init(
         id: UUID = UUID(),

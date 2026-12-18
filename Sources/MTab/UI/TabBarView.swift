@@ -16,8 +16,12 @@ struct TabBarView: View {
     @State private var showWindowPicker = false
     @State private var hoveredTabID: UUID?
     @State private var draggingTabID: UUID?
-    @State private var dragStartCenterX: CGFloat?
-    @State private var dragCurrentTranslation: CGSize = .zero
+    @State private var dragStartIndex: Int?
+    @State private var dragTargetIndex: Int?
+    @State private var dragOffsetX: CGFloat = 0
+    @State private var frozenTabFrames: [UUID: CGRect] = [:]
+    @State private var settledTabID: UUID?
+    @State private var settledOffsetX: CGFloat = 0
     @State private var tabFrames: [UUID: CGRect] = [:]
     @State private var isRenamingGroup = false
     @State private var renameDraft = ""
@@ -135,7 +139,9 @@ struct TabBarView: View {
                 }
                 .coordinateSpace(name: "TabStripSpace")
                 .onPreferenceChange(TabFramesPreferenceKey.self) { frames in
-                    tabFrames = frames
+                    if draggingTabID == nil {
+                        tabFrames = frames
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
@@ -185,11 +191,9 @@ struct TabBarView: View {
         let isActive = group.activeTab?.id == tab.id
         let isHovered = hoveredTabID == tab.id
         let isDragging = draggingTabID == tab.id
-        let willDetachOnDrop = isDragging && abs(dragCurrentTranslation.height) > 48
-        let dragOffsetX = computeDragOffsetX(for: tab, isDragging: isDragging)
-        let dragOffsetY: CGFloat = isDragging ? min(max(dragCurrentTranslation.height * 0.25, -14), 14) : 0
-        let fillColor = pillFillColor(isActive: isActive, isHovered: isHovered, isDragging: isDragging, willDetach: willDetachOnDrop)
-        let borderColor = pillBorderColor(isActive: isActive, isDragging: isDragging, willDetach: willDetachOnDrop)
+        let offsetX = computeTabOffsetX(tab: tab, index: index, isDragging: isDragging)
+        let fillColor = pillFillColor(isActive: isActive, isHovered: isHovered, isDragging: isDragging)
+        let borderColor = pillBorderColor(isActive: isActive, isDragging: isDragging)
 
         return HStack(spacing: 6) {
             tabPillContent(tab: tab, isActive: isActive, isHovered: isHovered)
@@ -212,17 +216,16 @@ struct TabBarView: View {
                 )
             }
         )
-        .scaleEffect(isDragging ? 1.04 : 1.0)
+        .scaleEffect(isDragging ? 1.03 : 1.0)
         .shadow(
-            color: Color.black.opacity(isDragging ? 0.18 : 0),
-            radius: isDragging ? 6 : 0,
+            color: Color.black.opacity(isDragging ? 0.16 : 0),
+            radius: isDragging ? 5 : 0,
             x: 0,
             y: isDragging ? 2 : 0
         )
-        .offset(x: dragOffsetX, y: dragOffsetY)
+        .offset(x: offsetX, y: 0)
         .zIndex(isDragging ? 20 : (isActive ? 2 : 1))
-        .animation(isDragging ? nil : .spring(response: 0.24, dampingFraction: 0.84), value: group.tabs.map(\.id))
-        .animation(.spring(response: 0.2, dampingFraction: 0.85), value: isDragging)
+        .animation(isDragging ? nil : .spring(response: 0.22, dampingFraction: 0.86), value: dragTargetIndex)
         .contentShape(Rectangle())
         .onHover { hovering in
             hoveredTabID = hovering ? tab.id : (hoveredTabID == tab.id ? nil : hoveredTabID)
@@ -251,6 +254,15 @@ struct TabBarView: View {
             .font(.system(size: 11.5, weight: isActive ? .semibold : .regular))
             .lineLimit(1)
             .frame(maxWidth: 160, alignment: .leading)
+
+        if let badge = tab.badgeLabel, !badge.isEmpty {
+            Text(badge)
+                .font(.system(size: 9.5, weight: .bold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 4.5)
+                .frame(minWidth: 15, minHeight: 15)
+                .background(Capsule().fill(Color(red: 1.0, green: 0.23, blue: 0.19)))
+        }
 
         if isHovered || isActive {
             Button {
@@ -281,25 +293,37 @@ struct TabBarView: View {
         }
     }
 
-    private func computeDragOffsetX(for tab: TabItem, isDragging: Bool) -> CGFloat {
-        guard isDragging,
-              let startCenter = dragStartCenterX,
-              let currentFrame = tabFrames[tab.id] else {
+    private func computeTabOffsetX(tab: TabItem, index: Int, isDragging: Bool) -> CGFloat {
+        if isDragging {
+            return dragOffsetX
+        }
+        if tab.id == settledTabID {
+            return settledOffsetX
+        }
+        guard let startIdx = dragStartIndex,
+              let targetIdx = dragTargetIndex,
+              let draggedID = draggingTabID,
+              let draggedWidth = frozenTabFrames[draggedID]?.width else {
             return 0
         }
-        return (startCenter + dragCurrentTranslation.width) - currentFrame.midX
+        let shift = draggedWidth + 4
+        if startIdx < targetIdx, index > startIdx, index <= targetIdx {
+            return -shift
+        }
+        if startIdx > targetIdx, index >= targetIdx, index < startIdx {
+            return shift
+        }
+        return 0
     }
 
-    private func pillFillColor(isActive: Bool, isHovered: Bool, isDragging: Bool, willDetach: Bool) -> Color {
-        if willDetach { return Color.orange.opacity(0.24) }
+    private func pillFillColor(isActive: Bool, isHovered: Bool, isDragging: Bool) -> Color {
         if isDragging { return Color.accentColor.opacity(0.30) }
         if isActive { return Color.accentColor.opacity(0.22) }
         if isHovered { return Color.primary.opacity(0.08) }
         return Color.primary.opacity(0.03)
     }
 
-    private func pillBorderColor(isActive: Bool, isDragging: Bool, willDetach: Bool) -> Color {
-        if willDetach { return Color.orange.opacity(0.75) }
+    private func pillBorderColor(isActive: Bool, isDragging: Bool) -> Color {
         if isActive || isDragging { return Color.accentColor.opacity(0.55) }
         return .clear
     }
@@ -309,49 +333,100 @@ struct TabBarView: View {
             .onChanged { value in
                 handleTabDragChanged(tab: tab, translation: value.translation)
             }
-            .onEnded { value in
-                let shouldDetach = abs(value.translation.height) > 48
-                withAnimation(.spring(response: 0.22, dampingFraction: 0.85)) {
-                    draggingTabID = nil
-                    dragStartCenterX = nil
-                    dragCurrentTranslation = .zero
-                }
-                if shouldDetach {
-                    manager.detachTab(id: tab.id, from: group)
-                }
+            .onEnded { _ in
+                handleTabDragEnded(tab: tab)
             }
     }
 
     private func handleTabDragChanged(tab: TabItem, translation: CGSize) {
         if draggingTabID == nil {
             draggingTabID = tab.id
-            dragStartCenterX = tabFrames[tab.id]?.midX
+            settledTabID = nil
+            settledOffsetX = 0
+            frozenTabFrames = tabFrames
+            let idx = group.tabs.firstIndex(where: { $0.id == tab.id })
+            dragStartIndex = idx
+            dragTargetIndex = idx
         }
-        dragCurrentTranslation = translation
 
-        guard let startCenter = dragStartCenterX,
-              let currentIdx = group.tabs.firstIndex(where: { $0.id == tab.id }) else {
+        dragOffsetX = translation.width
+
+        guard let startIdx = dragStartIndex,
+              let startFrame = frozenTabFrames[tab.id] else {
             return
         }
 
-        let draggedCenterX = startCenter + translation.width
+        let draggedMidX = startFrame.midX + translation.width
+        var newTarget = startIdx
 
-        if currentIdx + 1 < group.tabs.count {
-            let nextTab = group.tabs[currentIdx + 1]
-            if let nextFrame = tabFrames[nextTab.id], draggedCenterX > nextFrame.midX {
-                withAnimation(.spring(response: 0.24, dampingFraction: 0.84)) {
-                    group.moveTab(fromIndex: currentIdx, toIndex: currentIdx + 1)
+        if draggedMidX > startFrame.midX {
+            for idx in (startIdx + 1)..<group.tabs.count {
+                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMidX > frame.midX {
+                    newTarget = idx
                 }
-                return
+            }
+        } else if draggedMidX < startFrame.midX {
+            for idx in stride(from: startIdx - 1, through: 0, by: -1) {
+                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMidX < frame.midX {
+                    newTarget = idx
+                }
             }
         }
 
-        if currentIdx - 1 >= 0 {
-            let prevTab = group.tabs[currentIdx - 1]
-            if let prevFrame = tabFrames[prevTab.id], draggedCenterX < prevFrame.midX {
-                withAnimation(.spring(response: 0.24, dampingFraction: 0.84)) {
-                    group.moveTab(fromIndex: currentIdx, toIndex: currentIdx - 1)
-                }
+        if newTarget != dragTargetIndex {
+            withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
+                dragTargetIndex = newTarget
+            }
+        }
+    }
+
+    private func handleTabDragEnded(tab: TabItem) {
+        guard let startIdx = dragStartIndex,
+              let targetIdx = dragTargetIndex else {
+            draggingTabID = nil
+            dragOffsetX = 0
+            return
+        }
+
+        let remainingOffset: CGFloat = {
+            guard let startFrame = frozenTabFrames[tab.id],
+                  group.tabs.indices.contains(targetIdx),
+                  let targetFrame = frozenTabFrames[group.tabs[targetIdx].id] else {
+                return 0
+            }
+            let expectedCenter: CGFloat
+            if targetIdx > startIdx {
+                expectedCenter = targetFrame.maxX - startFrame.width / 2
+            } else if targetIdx < startIdx {
+                expectedCenter = targetFrame.minX + startFrame.width / 2
+            } else {
+                expectedCenter = startFrame.midX
+            }
+            return (startFrame.midX + dragOffsetX) - expectedCenter
+        }()
+
+        var noAnim = Transaction()
+        noAnim.disablesAnimations = true
+        withTransaction(noAnim) {
+            if targetIdx != startIdx {
+                group.moveTab(fromIndex: startIdx, toIndex: targetIdx)
+            }
+            draggingTabID = nil
+            dragStartIndex = nil
+            dragTargetIndex = nil
+            dragOffsetX = 0
+            settledTabID = tab.id
+            settledOffsetX = remainingOffset
+        }
+
+        withAnimation(.spring(response: 0.18, dampingFraction: 0.86)) {
+            settledOffsetX = 0
+        }
+
+        let settledID = tab.id
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
+            if settledTabID == settledID {
+                settledTabID = nil
             }
         }
     }

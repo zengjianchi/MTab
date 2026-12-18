@@ -135,6 +135,29 @@ public enum WindowDiscoveryService {
         return CGRect(dictionaryRepresentation: boundsDict)
     }
 
+    /// Returns the owning PID of the topmost normal layer-0 window (including MTab itself) at `point`.
+    public static func topmostWindowPID(atAXPoint point: CGPoint) -> pid_t? {
+        guard let infoList = CGWindowListCopyWindowInfo(
+            [.optionOnScreenOnly, .excludeDesktopElements],
+            kCGNullWindowID
+        ) as? [[String: Any]] else {
+            return nil
+        }
+        for info in infoList {
+            guard let layer = info[kCGWindowLayer as String] as? Int, layer == 0,
+                  let pidNum = info[kCGWindowOwnerPID as String] as? NSNumber,
+                  let boundsDict = info[kCGWindowBounds as String] as? NSDictionary,
+                  let bounds = CGRect(dictionaryRepresentation: boundsDict) else {
+                continue
+            }
+            if bounds.width < 40 || bounds.height < 24 { continue }
+            if bounds.contains(point) {
+                return pidNum.int32Value
+            }
+        }
+        return nil
+    }
+
     /// Finds the topmost external normal window containing the given AX-coordinate point,
     /// optionally skipping specific `CGWindowID`s (e.g. the window currently being dragged).
     public static func topmostExternalWindow(

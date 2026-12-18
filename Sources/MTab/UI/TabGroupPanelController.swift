@@ -211,13 +211,13 @@ final class TabGroupPanelController: NSObject, NSWindowDelegate {
         if group.tabs.isEmpty {
             return frame.insetBy(dx: -16, dy: -16)
         }
-        // Extend slightly downward below the Tab Bar so dragging a window's title bar
-        // right up to the bar reliably highlights and captures it.
+        // Extend around the Tab Bar so dragging a window's title bar
+        // up to the bar reliably highlights and captures it.
         return NSRect(
-            x: frame.minX - 12,
-            y: frame.minY - 38,
-            width: frame.width + 24,
-            height: frame.height + 52
+            x: frame.minX - 16,
+            y: frame.minY - 48,
+            width: frame.width + 32,
+            height: frame.height + 68
         )
     }
 
@@ -240,19 +240,27 @@ final class TabGroupPanelController: NSObject, NSWindowDelegate {
         isProgrammaticMove = false
 
         panel.hasShadow = group.tabs.isEmpty
-        panel.collectionBehavior = group.tabs.isEmpty ? [] : [.transient, .ignoresCycle]
+        let desiredBehavior: NSWindow.CollectionBehavior = group.tabs.isEmpty ? [] : [.transient, .ignoresCycle]
+        if panel.collectionBehavior != desiredBehavior {
+            panel.collectionBehavior = desiredBehavior
+        }
+
+        // Always position the outer backdrop below the active window FIRST,
+        // then position the Tab Bar panel above the active window so the Tab Bar
+        // can NEVER get buried behind the backdrop.
+        syncBackdropFrameOnly()
 
         if elevateToFloating {
             panel.level = .floating
             panel.orderFrontRegardless()
         } else {
             panel.level = .normal
-            if reorderAboveActive, let activeWID = group.activeTab?.cgWindowID {
+            if let activeWID = group.activeTab?.cgWindowID {
                 panel.order(.above, relativeTo: Int(activeWID))
+            } else if reorderAboveActive {
+                panel.orderFrontRegardless()
             }
         }
-
-        syncBackdropFrameOnly()
     }
 
     func syncBackdropFrameOnly() {

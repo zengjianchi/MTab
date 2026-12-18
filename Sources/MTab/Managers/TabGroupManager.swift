@@ -19,6 +19,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     private var recentlyHiddenAtByPID: [pid_t: Date] = [:]
     private var isSwitchingTabUntil: Date = .distantPast
     private var groupNumberCounter: Int = 1
+    private var maintenanceTickCount: Int = 0
 
     private let eventMonitor = GlobalEventMonitor()
     private var livenessTimer: Timer?
@@ -233,6 +234,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
 
         group.addTab(item, activate: activate)
         installAXObserver(for: item, in: group)
+        refreshDockBadges()
 
         if activate {
             activateTab(item, in: group)
@@ -586,6 +588,25 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         }
 
         syncFocusFromSystem()
+
+        maintenanceTickCount += 1
+        if maintenanceTickCount % 2 == 0 {
+            refreshDockBadges()
+        }
+    }
+
+    private func refreshDockBadges() {
+        guard groups.contains(where: { !$0.tabs.isEmpty }) else { return }
+        let snapshot = DockBadgeService.fetchBadges()
+        for group in groups {
+            for tab in group.tabs {
+                let bundleURL = NSRunningApplication(processIdentifier: tab.pid)?.bundleURL
+                let newBadge = snapshot.badge(forAppURL: bundleURL, appName: tab.appName)
+                if tab.badgeLabel != newBadge {
+                    tab.badgeLabel = newBadge
+                }
+            }
+        }
     }
 
     private func syncFocusFromSystem() {

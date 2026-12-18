@@ -189,8 +189,13 @@ public final class GlobalEventMonitor {
         let cursorAX = event.location
         let cocoaPt = ScreenGeometry.cocoaPoint(fromAXPoint: cursorAX)
 
-        // Do not treat clicks inside MTab's own UI panels as external window drags.
-        if NSApp.windows.contains(where: { $0.isVisible && $0.frame.contains(cocoaPt) }) {
+        // Only skip clicks that hit an interactive MTab window (not click-through backdrop/overlay panels)
+        // when MTab is actually the topmost window under the cursor.
+        let selfPID = ProcessInfo.processInfo.processIdentifier
+        let hitInteractiveMTab = NSApp.windows.contains {
+            $0.isVisible && !$0.ignoresMouseEvents && $0.frame.contains(cocoaPt)
+        }
+        if hitInteractiveMTab, WindowDiscoveryService.topmostWindowPID(atAXPoint: cursorAX) == selfPID {
             return
         }
 
