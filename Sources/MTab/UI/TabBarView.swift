@@ -59,6 +59,7 @@ struct TabBarView: View {
 
                 pinButton
                 addButton
+                newGroupButton
                 groupMenuButton
             }
             .padding(.horizontal, 12)
@@ -151,6 +152,7 @@ struct TabBarView: View {
                 HStack(spacing: 4) {
                     pinButton
                     addButton
+                    newGroupButton
                     groupMenuButton
                 }
                 .padding(.trailing, 8)
@@ -196,7 +198,9 @@ struct TabBarView: View {
         let borderColor = pillBorderColor(isActive: isActive, isDragging: isDragging)
 
         return HStack(spacing: 6) {
-            tabPillContent(tab: tab, isActive: isActive, isHovered: isHovered)
+            TabPillLabelView(tab: tab, isActive: isActive, isHovered: isHovered) {
+                manager.detachTab(id: tab.id, from: group)
+            }
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
@@ -236,46 +240,6 @@ struct TabBarView: View {
         .gesture(tabDragGesture(for: tab))
         .contextMenu {
             tabContextMenu(tab: tab, index: index)
-        }
-    }
-
-    @ViewBuilder
-    private func tabPillContent(tab: TabItem, isActive: Bool, isHovered: Bool) -> some View {
-        if let icon = tab.icon {
-            Image(nsImage: icon)
-                .resizable()
-                .frame(width: 15, height: 15)
-        } else {
-            Image(systemName: "macwindow")
-                .font(.system(size: 11))
-        }
-
-        Text(tab.displayTitle)
-            .font(.system(size: 11.5, weight: isActive ? .semibold : .regular))
-            .lineLimit(1)
-            .frame(maxWidth: 160, alignment: .leading)
-
-        if let badge = tab.badgeLabel, !badge.isEmpty {
-            Text(badge)
-                .font(.system(size: 9.5, weight: .bold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 4.5)
-                .frame(minWidth: 15, minHeight: 15)
-                .background(Capsule().fill(Color(red: 1.0, green: 0.23, blue: 0.19)))
-        }
-
-        if isHovered || isActive {
-            Button {
-                manager.detachTab(id: tab.id, from: group)
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 15, height: 15)
-                    .background(Circle().fill(Color.primary.opacity(isHovered ? 0.12 : 0.0)))
-            }
-            .buttonStyle(.plain)
-            .help("移出标签组")
         }
     }
 
@@ -507,6 +471,19 @@ struct TabBarView: View {
         }
     }
 
+    private var newGroupButton: some View {
+        Button {
+            _ = manager.createGroup()
+        } label: {
+            Image(systemName: "macwindow.badge.plus")
+                .font(.system(size: 11.5, weight: .semibold))
+                .frame(width: 24, height: 24)
+                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.07)))
+        }
+        .buttonStyle(.plain)
+        .help("新建标签组窗口 (⌥⌘N)")
+    }
+
     private var groupMenuButton: some View {
         Menu {
             Section(group.name) {
@@ -516,20 +493,6 @@ struct TabBarView: View {
                 Button("重命名…") {
                     renameDraft = group.name
                     isRenamingGroup = true
-                }
-            }
-
-            Section("隐藏模式") {
-                ForEach(BackdropMode.allCases) { mode in
-                    Button {
-                        manager.setBackdropMode(mode, for: group)
-                    } label: {
-                        if group.backdropMode == mode {
-                            Label(mode.displayName, systemImage: "checkmark")
-                        } else {
-                            Text(mode.displayName)
-                        }
-                    }
                 }
             }
 
@@ -624,6 +587,50 @@ struct TopRoundedShape: InsettableShape {
         path.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
         path.closeSubpath()
         return path
+    }
+}
+
+private struct TabPillLabelView: View {
+    @ObservedObject var tab: TabItem
+    let isActive: Bool
+    let isHovered: Bool
+    let onDetach: () -> Void
+
+    var body: some View {
+        if let icon = tab.icon {
+            Image(nsImage: icon)
+                .resizable()
+                .frame(width: 15, height: 15)
+        } else {
+            Image(systemName: "macwindow")
+                .font(.system(size: 11))
+        }
+
+        Text(tab.displayTitle)
+            .font(.system(size: 11.5, weight: isActive ? .semibold : .regular))
+            .lineLimit(1)
+            .frame(maxWidth: 160, alignment: .leading)
+
+        if let badge = tab.badgeLabel, !badge.isEmpty {
+            Text(badge)
+                .font(.system(size: 9.5, weight: .bold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 4.5)
+                .frame(minWidth: 15, minHeight: 15)
+                .background(Capsule().fill(Color(red: 1.0, green: 0.23, blue: 0.19)))
+        }
+
+        if isHovered || isActive {
+            Button(action: onDetach) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 15, height: 15)
+                    .background(Circle().fill(Color.primary.opacity(isHovered ? 0.12 : 0.0)))
+            }
+            .buttonStyle(.plain)
+            .help("移出标签组")
+        }
     }
 }
 

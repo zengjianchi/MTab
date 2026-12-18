@@ -37,17 +37,45 @@ final class MTabAppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        let newWin = NSMenuItem(title: "新建窗口 (⌥⌘N)", action: #selector(createNewGroup), keyEquivalent: "")
+        newWin.target = self
+        menu.addItem(newWin)
+
+        if !manager.groups.isEmpty {
+            menu.addItem(.separator())
+            for group in manager.groups {
+                let minTag = group.isMinimized ? " · 已最小化" : ""
+                let item = NSMenuItem(
+                    title: "\(group.name) (\(group.tabs.count)\(minTag))",
+                    action: #selector(focusGroupMenuAction(_:)),
+                    keyEquivalent: ""
+                )
+                item.target = self
+                item.representedObject = group.id
+                menu.addItem(item)
+            }
+        }
+        return menu
+    }
+
     private func setupMainMenu() {
         let mainMenu = NSMenu()
         let appMenuItem = NSMenuItem()
         mainMenu.addItem(appMenuItem)
 
         let appMenu = NSMenu(title: "MTab")
-        appMenu.addItem(withTitle: "新建标签组 (⌥⌘N)", action: #selector(createNewGroup), keyEquivalent: "n")
-        appMenu.addItem(withTitle: "并入当前窗口 (⌥⌘T)", action: #selector(captureActiveWindow), keyEquivalent: "")
-        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "退出 MTab", action: #selector(quitApp), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
+
+        let fileMenuItem = NSMenuItem()
+        mainMenu.addItem(fileMenuItem)
+
+        let fileMenu = NSMenu(title: "文件")
+        fileMenu.addItem(withTitle: "新建标签组窗口", action: #selector(createNewGroup), keyEquivalent: "n")
+        fileMenu.addItem(withTitle: "并入当前窗口 (⌥⌘T)", action: #selector(captureActiveWindow), keyEquivalent: "")
+        fileMenuItem.submenu = fileMenu
 
         NSApp.mainMenu = mainMenu
     }

@@ -16,6 +16,7 @@ public protocol GlobalEventMonitorDelegate: AnyObject {
     func handleExternalWindowDragUpdate(cgWindowID: CGWindowID, pid: pid_t, boundsAX: CGRect, cursorAX: CGPoint, isCommandHeld: Bool)
     func handleExternalWindowDragEnd(cgWindowID: CGWindowID, pid: pid_t, boundsAX: CGRect, cursorAX: CGPoint, isCommandHeld: Bool)
     func handleExternalWindowDragCancelled()
+    func handleExternalMouseUp(pid: pid_t)
 }
 
 /// Monitors global keyboard shortcuts (`Ctrl+Tab`, `⌥⌘T`, `⌥⌘N`) and external window drags via `CGEventTap`.
@@ -261,8 +262,11 @@ public final class GlobalEventMonitor {
                 cursorAX: event.location,
                 isCommandHeld: event.flags.contains(.maskCommand)
             )
-        } else if candidate.hasMovedEnough {
-            delegate?.handleExternalWindowDragCancelled()
+        } else {
+            if candidate.hasMovedEnough {
+                delegate?.handleExternalWindowDragCancelled()
+            }
+            delegate?.handleExternalMouseUp(pid: candidate.pid)
         }
     }
 

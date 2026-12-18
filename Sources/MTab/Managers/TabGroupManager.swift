@@ -19,7 +19,6 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     private var recentlyHiddenAtByPID: [pid_t: Date] = [:]
     private var isSwitchingTabUntil: Date = .distantPast
     private var groupNumberCounter: Int = 1
-    private var maintenanceTickCount: Int = 0
 
     private let eventMonitor = GlobalEventMonitor()
     private var livenessTimer: Timer?
@@ -588,11 +587,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         }
 
         syncFocusFromSystem()
-
-        maintenanceTickCount += 1
-        if maintenanceTickCount % 2 == 0 {
-            refreshDockBadges()
-        }
+        refreshDockBadges()
     }
 
     private func refreshDockBadges() {
@@ -804,6 +799,18 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         mergeOverlay.hide()
         isDraggingExternalWindow = false
         syncFocusFromSystem()
+    }
+
+    public func handleExternalMouseUp(pid: pid_t) {
+        // When clicking inside a managed app (e.g., reading an unread chat in WeChat/QQ/DingTalk),
+        // refresh Dock badges shortly after so cleared badges disappear right away.
+        guard groups.contains(where: { $0.tabs.contains(where: { $0.pid == pid }) }) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            self?.refreshDockBadges()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.refreshDockBadges()
+        }
     }
 
     private func matchingDropGroup(boundsAX: CGRect, cursorAX: CGPoint, excludingContaining wid: CGWindowID) -> TabGroup? {
