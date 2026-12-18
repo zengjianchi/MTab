@@ -21,6 +21,8 @@ final class TabGroupPanelController: NSObject, NSWindowDelegate {
     private var dragStartPanelOrigin: NSPoint?
     private var dragStartAnchorAX: CGPoint?
 
+    var isActivelyDragging: Bool { isDraggingPanel }
+
     init(group: TabGroup, manager: TabGroupManager) {
         self.group = group
         self.manager = manager
@@ -77,6 +79,10 @@ final class TabGroupPanelController: NSObject, NSWindowDelegate {
             manager: manager,
             onDragSession: { [weak self] phase in
                 self?.handleDragSession(phase)
+            },
+            onDoubleClickBar: { [weak self] in
+                guard let self else { return }
+                self.manager?.toggleMaximizeGroup(self.group)
             }
         )
         let hostingView = NSHostingView(rootView: rootView)

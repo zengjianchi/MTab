@@ -64,6 +64,13 @@ public enum AccessibilityService {
         return AXUIElementSetAttributeValue(element, kAXPositionAttribute as CFString, axVal) == .success
     }
 
+    @discardableResult
+    public static func setSize(_ size: CGSize, of element: AXUIElement) -> Bool {
+        var mutable = size
+        guard let axVal = AXValueCreate(.cgSize, &mutable) else { return false }
+        return AXUIElementSetAttributeValue(element, kAXSizeAttribute as CFString, axVal) == .success
+    }
+
     public static func title(of element: AXUIElement) -> String? {
         var value: CFTypeRef?
         let err = AXUIElementCopyAttributeValue(element, kAXTitleAttribute as CFString, &value)

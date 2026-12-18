@@ -12,6 +12,7 @@ struct TabBarView: View {
     @ObservedObject var group: TabGroup
     @ObservedObject var manager: TabGroupManager
     var onDragSession: (PanelDragPhase) -> Void
+    var onDoubleClickBar: () -> Void = {}
 
     @State private var showWindowPicker = false
     @State private var hoveredTabID: UUID?
@@ -55,7 +56,7 @@ struct TabBarView: View {
 
                     Spacer()
                 }
-                .overlay(WindowDragArea(onDragSession: onDragSession))
+                .overlay(WindowDragArea(onDragSession: onDragSession, onDoubleClick: onDoubleClickBar))
 
                 pinButton
                 addButton
@@ -93,7 +94,7 @@ struct TabBarView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(VisualEffectSurface(material: .hudWindow, cornerRadius: 12))
         .overlay(
-            WindowDragArea(onDragSession: onDragSession)
+            WindowDragArea(onDragSession: onDragSession, onDoubleClick: onDoubleClickBar)
                 .padding(.top, 36)
         )
         .overlay(
@@ -118,7 +119,7 @@ struct TabBarView: View {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(.secondary)
-                    WindowDragArea(onDragSession: onDragSession)
+                    WindowDragArea(onDragSession: onDragSession, onDoubleClick: onDoubleClickBar)
                 }
                 .frame(width: 24, height: 36)
                 .contentShape(Rectangle())
@@ -126,7 +127,7 @@ struct TabBarView: View {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 4) {
                         tabPillsRow
-                        WindowDragArea(onDragSession: onDragSession)
+                        WindowDragArea(onDragSession: onDragSession, onDoubleClick: onDoubleClickBar)
                             .frame(minWidth: 16, maxWidth: .infinity, maxHeight: .infinity)
                     }
                     .padding(.vertical, 4)
@@ -320,18 +321,19 @@ struct TabBarView: View {
             return
         }
 
-        let draggedMidX = startFrame.midX + translation.width
+        let draggedMinX = startFrame.minX + translation.width
+        let draggedMaxX = startFrame.maxX + translation.width
         var newTarget = startIdx
 
-        if draggedMidX > startFrame.midX {
+        if translation.width > 0 {
             for idx in (startIdx + 1)..<group.tabs.count {
-                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMidX > frame.midX {
+                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMaxX > frame.midX {
                     newTarget = idx
                 }
             }
-        } else if draggedMidX < startFrame.midX {
+        } else if translation.width < 0 {
             for idx in stride(from: startIdx - 1, through: 0, by: -1) {
-                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMidX < frame.midX {
+                if let frame = frozenTabFrames[group.tabs[idx].id], draggedMinX < frame.midX {
                     newTarget = idx
                 }
             }
@@ -644,20 +646,25 @@ private struct TabFramesPreferenceKey: PreferenceKey {
 
 struct WindowDragArea: NSViewRepresentable {
     var onDragSession: (PanelDragPhase) -> Void
+    var onDoubleClick: () -> Void = {}
 
     func makeNSView(context: Context) -> DragNSView {
         let view = DragNSView()
         view.onDragSession = onDragSession
+        view.onDoubleClick = onDoubleClick
         return view
     }
 
     func updateNSView(_ nsView: DragNSView, context: Context) {
         nsView.onDragSession = onDragSession
+        nsView.onDoubleClick = onDoubleClick
     }
 
     final class DragNSView: NSView {
         var onDragSession: ((PanelDragPhase) -> Void)?
+        var onDoubleClick: (() -> Void)?
         private var dragStartMouseLocation: NSPoint?
+        private var isDoubleClickEvent = false
 
         override var mouseDownCanMoveWindow: Bool { false }
 
@@ -666,19 +673,29 @@ struct WindowDragArea: NSViewRepresentable {
         }
 
         override func mouseDown(with event: NSEvent) {
+            if event.clickCount == 2 {
+                isDoubleClickEvent = true
+                onDoubleClick?()
+                return
+            }
+            isDoubleClickEvent = false
             dragStartMouseLocation = NSEvent.mouseLocation
             NSCursor.closedHand.push()
             onDragSession?(.began)
         }
 
         override func mouseDragged(with event: NSEvent) {
-            guard let start = dragStartMouseLocation else { return }
+            guard !isDoubleClickEvent, let start = dragStartMouseLocation else { return }
             let current = NSEvent.mouseLocation
             let delta = CGSize(width: current.x - start.x, height: current.y - start.y)
             onDragSession?(.changed(delta))
         }
 
         override func mouseUp(with event: NSEvent) {
+            if isDoubleClickEvent {
+                isDoubleClickEvent = false
+                return
+            }
             NSCursor.pop()
             guard let start = dragStartMouseLocation else {
                 onDragSession?(.ended(nil))

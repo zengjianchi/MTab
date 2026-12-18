@@ -16,6 +16,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     private var panelControllers: [UUID: TabGroupPanelController] = [:]
     private var observers: [CGWindowID: WindowAXObserver] = [:]
     private var suppressAXSyncUntil: [UUID: Date] = [:]
+    private var preZoomFramesByTabID: [UUID: (anchorAX: CGPoint, size: CGSize)] = [:]
     private var recentlyHiddenAtByPID: [pid_t: Date] = [:]
     private var isSwitchingTabUntil: Date = .distantPast
     private var groupNumberCounter: Int = 1
@@ -264,6 +265,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
     public func detachTab(cgWindowID: CGWindowID, from group: TabGroup, restorePositionOffset: Bool) {
         observers.removeValue(forKey: cgWindowID)
         guard let removed = group.removeTab(cgWindowID: cgWindowID) else { return }
+        preZoomFramesByTabID.removeValue(forKey: removed.id)
 
         if let ax = removed.axElement {
             unhideIfNeeded(pid: removed.pid)
@@ -422,6 +424,130 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         }
     }
 
+    /// Keeps MTab aligned if the user moves, resizes, or maximizes/zooms the active app window directly.
+    private func syncActiveWindowGeometryIfChanged(tab: TabItem, ax: AXUIElement, in group: TabGroup) {
+        guard let pos = AccessibilityService.position(of: ax),
+              let size = AccessibilityService.size(of: ax) else {
+            return
+        }
+
+        let posChanged = hypot(pos.x - group.windowAnchorAX.x, pos.y - group.windowAnchorAX.y) > 1.5
+        let sizeChanged = abs(size.width - tab.size.width) > 1.5 || abs(size.height - tab.size.height) > 1.5
+        guard posChanged || sizeChanged else { return }
+
+        var fittedAnchor = pos
+        var fittedSize = size
+
+        // If the user zoomed/maximized the inner window (e.g., double-clicking its titlebar),
+        // reserve room at the top for MTab's Tab Bar and keep the outer bezel within visible screen bounds.
+        let cocoaCenter = ScreenGeometry.cocoaPoint(fromAXPoint: CGPoint(x: pos.x + size.width / 2, y: pos.y + size.height / 2))
+        if let screen = NSScreen.screens.first(where: { $0.frame.contains(cocoaCenter) }) ?? NSScreen.main ?? NSScreen.screens.first {
+            let visibleAX = ScreenGeometry.axRect(fromCocoaRect: screen.visibleFrame)
+            let minAnchorY = visibleAX.minY + ScreenGeometry.tabBarHeight
+            let minAnchorX = visibleAX.minX + ScreenGeometry.containerBezel
+            let maxWidth = max(ScreenGeometry.minTabBarWidth, visibleAX.width - ScreenGeometry.containerBezel * 2)
+
+            // Save pre-zoom bounds if the user just zoomed/maximized this window via its own titlebar.
+            let becameZoomed = size.width >= visibleAX.width * 0.85 && size.height >= visibleAX.height * 0.80
+            let wasSmall = tab.size.width < visibleAX.width * 0.82 || tab.size.height < visibleAX.height * 0.78
+            if becameZoomed && wasSmall && preZoomFramesByTabID[tab.id] == nil {
+                preZoomFramesByTabID[tab.id] = (group.windowAnchorAX, tab.size)
+            }
+
+            if pos.y < minAnchorY - 1 {
+                fittedAnchor.y = minAnchorY
+            }
+            if pos.x < minAnchorX - 1 && size.width > maxWidth - 20 {
+                fittedAnchor.x = minAnchorX
+            }
+
+            let maxHeight = max(200, visibleAX.maxY - fittedAnchor.y - ScreenGeometry.containerBezel)
+            if size.width > maxWidth + 1 {
+                fittedSize.width = maxWidth
+            }
+            if size.height > maxHeight + 1 {
+                fittedSize.height = maxHeight
+            }
+
+            if hypot(fittedAnchor.x - pos.x, fittedAnchor.y - pos.y) > 1 ||
+                abs(fittedSize.width - size.width) > 1 ||
+                abs(fittedSize.height - size.height) > 1 {
+                suppressAXSyncUntil[group.id] = Date().addingTimeInterval(0.35)
+                if abs(fittedSize.width - size.width) > 1 || abs(fittedSize.height - size.height) > 1 {
+                    AccessibilityService.setSize(fittedSize, of: ax)
+                }
+                if hypot(fittedAnchor.x - pos.x, fittedAnchor.y - pos.y) > 1 {
+                    AccessibilityService.setPosition(fittedAnchor, of: ax)
+                }
+                fittedSize = AccessibilityService.size(of: ax) ?? fittedSize
+                fittedAnchor = AccessibilityService.position(of: ax) ?? fittedAnchor
+            }
+        }
+
+        group.windowAnchorAX = fittedAnchor
+        tab.size = fittedSize
+        panelControllers[group.id]?.syncLayout(
+            elevateToFloating: group.isPinnedOnTop,
+            reorderAboveActive: isGroupFocused(group)
+        )
+    }
+
+    public func toggleMaximizeGroup(_ group: TabGroup) {
+        guard let active = group.activeTab,
+              let ax = AccessibilityService.axWindow(for: active.cgWindowID, pid: active.pid) ?? active.axElement else {
+            return
+        }
+
+        let cocoaCenter = ScreenGeometry.cocoaPoint(
+            fromAXPoint: CGPoint(
+                x: group.windowAnchorAX.x + active.size.width / 2,
+                y: group.windowAnchorAX.y + active.size.height / 2
+            )
+        )
+        guard let screen = NSScreen.screens.first(where: { $0.frame.contains(cocoaCenter) }) ?? NSScreen.main ?? NSScreen.screens.first else {
+            return
+        }
+
+        let visibleAX = ScreenGeometry.axRect(fromCocoaRect: screen.visibleFrame)
+        let maxAnchor = CGPoint(
+            x: visibleAX.minX + ScreenGeometry.containerBezel,
+            y: visibleAX.minY + ScreenGeometry.tabBarHeight
+        )
+        let maxSize = CGSize(
+            width: visibleAX.width - ScreenGeometry.containerBezel * 2,
+            height: visibleAX.height - ScreenGeometry.tabBarHeight - ScreenGeometry.containerBezel
+        )
+
+        let isAlreadyMaximized =
+            active.size.width >= maxSize.width - 80 &&
+            active.size.height >= maxSize.height - 80 &&
+            hypot(group.windowAnchorAX.x - maxAnchor.x, group.windowAnchorAX.y - maxAnchor.y) < 80
+
+        suppressAXSyncUntil[group.id] = Date().addingTimeInterval(0.45)
+
+        if isAlreadyMaximized {
+            let saved = preZoomFramesByTabID.removeValue(forKey: active.id) ?? (
+                anchorAX: CGPoint(x: visibleAX.minX + 120, y: visibleAX.minY + 90),
+                size: CGSize(width: min(960, maxSize.width), height: min(680, maxSize.height))
+            )
+            AccessibilityService.setPosition(saved.anchorAX, of: ax)
+            AccessibilityService.setSize(saved.size, of: ax)
+            group.windowAnchorAX = AccessibilityService.position(of: ax) ?? saved.anchorAX
+            active.size = AccessibilityService.size(of: ax) ?? saved.size
+        } else {
+            preZoomFramesByTabID[active.id] = (group.windowAnchorAX, active.size)
+            AccessibilityService.setPosition(maxAnchor, of: ax)
+            AccessibilityService.setSize(maxSize, of: ax)
+            group.windowAnchorAX = AccessibilityService.position(of: ax) ?? maxAnchor
+            active.size = AccessibilityService.size(of: ax) ?? maxSize
+        }
+
+        panelControllers[group.id]?.syncLayout(
+            elevateToFloating: group.isPinnedOnTop,
+            reorderAboveActive: true
+        )
+    }
+
     /// Moves windows in a group when the user drags the MTab Tab Bar panel.
     public func handleTabBarDragged(group: TabGroup, newAnchorAX: CGPoint, moveAllWindows: Bool) {
         group.windowAnchorAX = newAnchorAX
@@ -478,24 +604,17 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
             if let until = suppressAXSyncUntil[groupID], Date() < until { return }
             guard group.activeTab?.cgWindowID == wid,
                   let tab = group.activeTab,
-                  let ax = tab.axElement,
-                  let pos = AccessibilityService.position(of: ax) else { return }
-            group.windowAnchorAX = pos
-            panelControllers[group.id]?.syncLayout(
-                elevateToFloating: group.isPinnedOnTop,
-                reorderAboveActive: isGroupFocused(group)
-            )
+                  let ax = tab.axElement else { return }
+            syncActiveWindowGeometryIfChanged(tab: tab, ax: ax, in: group)
 
         case .resized(let wid):
             guard let tab = group.tabs.first(where: { $0.cgWindowID == wid }),
-                  let ax = tab.axElement,
-                  let newSize = AccessibilityService.size(of: ax) else { return }
-            tab.size = newSize
+                  let ax = tab.axElement else { return }
             if group.activeTab?.cgWindowID == wid {
-                panelControllers[group.id]?.syncLayout(
-                    elevateToFloating: group.isPinnedOnTop,
-                    reorderAboveActive: isGroupFocused(group)
-                )
+                if let until = suppressAXSyncUntil[groupID], Date() < until { return }
+                syncActiveWindowGeometryIfChanged(tab: tab, ax: ax, in: group)
+            } else if let newSize = AccessibilityService.size(of: ax) {
+                tab.size = newSize
             }
 
         case .titleChanged(let wid):
@@ -588,12 +707,10 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
                     if let t = AccessibilityService.title(of: ax), !t.isEmpty, t != tab.title {
                         tab.title = t
                     }
-                    if tab.id == group.activeTab?.id, let s = AccessibilityService.size(of: ax), s != tab.size {
-                        tab.size = s
-                        panelControllers[group.id]?.syncLayout(
-                            elevateToFloating: group.isPinnedOnTop,
-                            reorderAboveActive: isGroupFocused(group)
-                        )
+                    if tab.id == group.activeTab?.id,
+                       Date() >= (suppressAXSyncUntil[group.id] ?? .distantPast),
+                       !(panelControllers[group.id]?.isActivelyDragging ?? false) {
+                        syncActiveWindowGeometryIfChanged(tab: tab, ax: ax, in: group)
                     }
                 }
             }
@@ -867,6 +984,21 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?.refreshDockBadges()
         }
+    }
+
+    public func handleActiveWindowTitlebarDoubleClick(cgWindowID: CGWindowID, cursorAX: CGPoint) -> Bool {
+        guard let group = groups.first(where: { $0.activeTab?.cgWindowID == cgWindowID }),
+              let active = group.activeTab,
+              preZoomFramesByTabID[active.id] != nil else {
+            return false
+        }
+        // Only intercept double-clicks in the top titlebar strip (~42pt) of the maximized inner window.
+        guard cursorAX.y >= group.windowAnchorAX.y,
+              cursorAX.y <= group.windowAnchorAX.y + 44 else {
+            return false
+        }
+        toggleMaximizeGroup(group)
+        return true
     }
 
     private func matchingDropGroup(boundsAX: CGRect, cursorAX: CGPoint, excludingContaining wid: CGWindowID) -> TabGroup? {

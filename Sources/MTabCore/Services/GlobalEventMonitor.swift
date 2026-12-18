@@ -17,6 +17,8 @@ public protocol GlobalEventMonitorDelegate: AnyObject {
     func handleExternalWindowDragEnd(cgWindowID: CGWindowID, pid: pid_t, boundsAX: CGRect, cursorAX: CGPoint, isCommandHeld: Bool)
     func handleExternalWindowDragCancelled()
     func handleExternalMouseUp(pid: pid_t)
+    /// Returns true if the double-click on an active window's titlebar was handled (e.g. un-maximizing inside MTab).
+    func handleActiveWindowTitlebarDoubleClick(cgWindowID: CGWindowID, cursorAX: CGPoint) -> Bool
 }
 
 /// Monitors global keyboard shortcuts (`Ctrl+Tab`, `⌥⌘T`, `⌥⌘N`) and external window drags via `CGEventTap`.
@@ -116,7 +118,9 @@ public final class GlobalEventMonitor {
             return Unmanaged.passUnretained(event)
 
         case .leftMouseDown:
-            handleLeftMouseDown(event)
+            if handleLeftMouseDown(event) {
+                return nil
+            }
             return Unmanaged.passUnretained(event)
 
         case .leftMouseDragged:
@@ -185,7 +189,8 @@ public final class GlobalEventMonitor {
         return false
     }
 
-    private func handleLeftMouseDown(_ event: CGEvent) {
+    @discardableResult
+    private func handleLeftMouseDown(_ event: CGEvent) -> Bool {
         dragCandidate = nil
         let cursorAX = event.location
         let cocoaPt = ScreenGeometry.cocoaPoint(fromAXPoint: cursorAX)
@@ -197,10 +202,15 @@ public final class GlobalEventMonitor {
             $0.isVisible && !$0.ignoresMouseEvents && $0.frame.contains(cocoaPt)
         }
         if hitInteractiveMTab, WindowDiscoveryService.topmostWindowPID(atAXPoint: cursorAX) == selfPID {
-            return
+            return false
         }
 
         if let hit = WindowDiscoveryService.topmostExternalWindow(atAXPoint: cursorAX) {
+            if event.getIntegerValueField(.mouseEventClickState) == 2,
+               let delegate,
+               delegate.handleActiveWindowTitlebarDoubleClick(cgWindowID: hit.cgWindowID, cursorAX: cursorAX) {
+                return true
+            }
             dragCandidate = DragCandidate(
                 cgWindowID: hit.cgWindowID,
                 pid: hit.pid,
@@ -209,6 +219,7 @@ public final class GlobalEventMonitor {
             )
             lastDragPollTime = CACurrentMediaTime()
         }
+        return false
     }
 
     private func handleLeftMouseDragged(_ event: CGEvent) {
