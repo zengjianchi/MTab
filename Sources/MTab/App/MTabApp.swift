@@ -80,21 +80,16 @@ extension MTabAppDelegate: NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let header = NSMenuItem(title: "MTab 多标签窗口管理", action: nil, keyEquivalent: "")
-        header.isEnabled = false
-        menu.addItem(header)
-
         if !manager.hasAccessibilityPermission {
             let perm = NSMenuItem(
-                title: "⚠️ 未授予辅助功能权限（点击授权）",
+                title: "⚠️ 未授予设备控制权限（点击授权）",
                 action: #selector(openPermissions),
                 keyEquivalent: ""
             )
             perm.target = self
             menu.addItem(perm)
+            menu.addItem(.separator())
         }
-
-        menu.addItem(.separator())
 
         let newGroup = NSMenuItem(title: "新建标签组 (⌥⌘N)", action: #selector(createNewGroup), keyEquivalent: "")
         newGroup.target = self
@@ -106,13 +101,9 @@ extension MTabAppDelegate: NSMenuDelegate {
 
         if !manager.groups.isEmpty {
             menu.addItem(.separator())
-            let groupsHeader = NSMenuItem(title: "当前标签组", action: nil, keyEquivalent: "")
-            groupsHeader.isEnabled = false
-            menu.addItem(groupsHeader)
-
             for group in manager.groups {
                 let minTag = group.isMinimized ? " · 已最小化" : ""
-                let title = "\(group.name) (\(group.tabs.count) 个窗口\(minTag))"
+                let title = "\(group.name) (\(group.tabs.count)\(minTag))"
                 let item = NSMenuItem(title: title, action: #selector(focusGroupMenuAction(_:)), keyEquivalent: "")
                 item.target = self
                 item.representedObject = group.id
@@ -121,10 +112,6 @@ extension MTabAppDelegate: NSMenuDelegate {
         }
 
         menu.addItem(.separator())
-
-        let help = NSMenuItem(title: "快捷操作说明：⌃Tab 切换标签 · 拖入窗口即收纳", action: nil, keyEquivalent: "")
-        help.isEnabled = false
-        menu.addItem(help)
 
         let quit = NSMenuItem(title: "退出 MTab", action: #selector(quitApp), keyEquivalent: "q")
         quit.target = self

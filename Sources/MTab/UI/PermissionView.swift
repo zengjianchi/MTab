@@ -8,7 +8,7 @@ final class PermissionWindowController: NSWindowController {
         let window = NSWindow(contentViewController: hosting)
         window.title = "MTab 权限引导"
         window.styleMask = [.titled, .closable]
-        window.setContentSize(NSSize(width: 470, height: 325))
+        window.setContentSize(NSSize(width: 450, height: 270))
         window.center()
         super.init(window: window)
     }
@@ -26,21 +26,21 @@ struct PermissionView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 Image(systemName: "rectangle.stack.badge.plus")
-                    .font(.system(size: 34))
+                    .font(.system(size: 32))
                     .foregroundStyle(Color.accentColor)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("需要「设备控制和数据访问」权限")
                         .font(.title3.bold())
-                    Text("（旧版 macOS 称为「辅助功能」）用于对齐多开窗口、识别拖入和响应 Control + Tab")
+                    Text("旧版 macOS 称「辅助功能」，用于窗口对齐与快捷键切换")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Label("请确认在「隐私与安全性 → 设备控制和数据访问」中开启 MTab。", systemImage: "checkmark.shield")
-                Label("若列表里已有旧 MTab 仍弹窗：先点「-」删掉旧记录，再点「+」重新添加本应用。", systemImage: "arrow.triangle.2.circlepath")
-                Text("当前运行路径：\(Bundle.main.bundlePath)")
+                Text("请在「系统设置 → 隐私与安全性 → 设备控制和数据访问」中开启 MTab。")
+                Text("如已有旧记录仍提示，先点「-」移除再重新添加本应用。")
+                Text(Bundle.main.bundlePath)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
@@ -56,11 +56,11 @@ struct PermissionView: View {
                 Button("在访达中显示") {
                     NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
                 }
-                Button("检测权限状态") {
+                Button("重新检测") {
                     manager.refreshPermissionAndStartMonitor(promptIfNeeded: true)
                 }
                 Spacer()
-                Button("打开系统设置授权") {
+                Button("打开系统设置") {
                     _ = AccessibilityService.isTrusted(prompt: true)
                     AccessibilityService.openAccessibilitySettings()
                 }
@@ -68,6 +68,6 @@ struct PermissionView: View {
             }
         }
         .padding(20)
-        .frame(width: 470, height: 325)
+        .frame(width: 450, height: 270)
     }
 }

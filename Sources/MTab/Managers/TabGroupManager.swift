@@ -720,9 +720,9 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         if hitGroup == nil && isCommandHeld,
            let target = WindowDiscoveryService.topmostExternalWindow(atAXPoint: cursorAX, excludingWindowIDs: [cgWindowID]) {
             if let existingGroup = groups.first(where: { $0.contains(cgWindowID: target.cgWindowID) }) {
-                mergeOverlay.show(aroundAXRect: target.boundsAX, message: "松手并入「\(existingGroup.name)」")
+                mergeOverlay.show(aroundAXRect: target.boundsAX, message: "并入「\(existingGroup.name)」")
             } else {
-                mergeOverlay.show(aroundAXRect: target.boundsAX, message: "松手与「\(target.appName)」合并为标签组")
+                mergeOverlay.show(aroundAXRect: target.boundsAX, message: "合并「\(target.appName)」")
             }
         } else {
             mergeOverlay.hide()

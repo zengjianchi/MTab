@@ -72,11 +72,11 @@ struct TabBarView: View {
                     )
 
                 VStack(spacing: 4) {
-                    Text(group.isDropHighlighted ? "松手即可并入「\(group.name)」" : "拖窗口到这里，或按住 ⌘ 把任意两个窗口拖到一起直接建组")
+                    Text(group.isDropHighlighted ? "松手加入「\(group.name)」" : "拖入窗口，或按住 ⌘ 叠窗成组")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(group.isDropHighlighted ? Color.accentColor : .primary)
 
-                    Text("⌃Tab / ⌃1~9 切标签  ·  ⌥⌘T 收当前窗  ·  ⌥⌘N 新标签组")
+                    Text("⌃Tab 切换 · ⌥⌘T 收当前窗")
                         .font(.system(size: 10.5))
                         .foregroundStyle(.secondary)
                 }
@@ -117,14 +117,12 @@ struct TabBarView: View {
                 }
                 .frame(width: 24, height: 36)
                 .contentShape(Rectangle())
-                .help("按住拖动整组窗口")
 
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 4) {
                         tabPillsRow
                         WindowDragArea(onDragSession: onDragSession)
                             .frame(minWidth: 16, maxWidth: .infinity, maxHeight: .infinity)
-                            .help("按住空白处也可拖动整组窗口")
                     }
                     .padding(.vertical, 4)
 
@@ -164,7 +162,7 @@ struct TabBarView: View {
             if group.isDropHighlighted {
                 HStack(spacing: 6) {
                     Image(systemName: "plus.square.on.square")
-                    Text("松手添加到「\(group.name)」")
+                    Text("松手加入「\(group.name)」")
                         .font(.system(size: 12, weight: .semibold))
                 }
                 .padding(.horizontal, 14)
@@ -265,7 +263,7 @@ struct TabBarView: View {
                     .background(Circle().fill(Color.primary.opacity(isHovered ? 0.12 : 0.0)))
             }
             .buttonStyle(.plain)
-            .help("移出标签组（不关闭原窗口）")
+            .help("移出标签组")
         }
     }
 
@@ -377,7 +375,7 @@ struct TabBarView: View {
                 }
             }
             .buttonStyle(.plain)
-            .help(group.tabs.isEmpty ? "关闭此标签组" : "关闭此标签组（放回所有窗口，不退出原软件）")
+            .help("关闭标签组")
 
             Button {
                 manager.minimizeGroup(id: group.id)
@@ -394,7 +392,7 @@ struct TabBarView: View {
                 }
             }
             .buttonStyle(.plain)
-            .help("最小化此标签组到程序坞")
+            .help("最小化")
         }
         .onHover { hovering in
             isHoveringTrafficLights = hovering
@@ -415,7 +413,7 @@ struct TabBarView: View {
                 )
         }
         .buttonStyle(.plain)
-        .help(group.isPinnedOnTop ? "已开启总是置顶（点击取消置顶）" : "总是置顶（当前为普通窗口层级）")
+        .help(group.isPinnedOnTop ? "取消置顶" : "置顶")
     }
 
     private var addButton: some View {
@@ -428,7 +426,7 @@ struct TabBarView: View {
                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.07)))
         }
         .buttonStyle(.plain)
-        .help("选择窗口添加到此标签组 (⌥⌘T)")
+        .help("添加窗口 (⌥⌘T)")
         .popover(isPresented: $showWindowPicker, arrowEdge: .bottom) {
             WindowPickerPopover(group: group, manager: manager, isPresented: $showWindowPicker)
         }
@@ -436,17 +434,17 @@ struct TabBarView: View {
 
     private var groupMenuButton: some View {
         Menu {
-            Section("标签组：\(group.name)") {
+            Section(group.name) {
                 Button("新建标签组 (⌥⌘N)") {
                     _ = manager.createGroup()
                 }
-                Button("重命名此标签组…") {
+                Button("重命名…") {
                     renameDraft = group.name
                     isRenamingGroup = true
                 }
             }
 
-            Section("多尺寸窗口处理模式") {
+            Section("隐藏模式") {
                 ForEach(BackdropMode.allCases) { mode in
                     Button {
                         manager.setBackdropMode(mode, for: group)
@@ -462,7 +460,7 @@ struct TabBarView: View {
 
             Divider()
 
-            Button("解散此标签组（放回所有窗口）", role: .destructive) {
+            Button("解散标签组", role: .destructive) {
                 manager.disbandGroup(id: group.id)
             }
         } label: {
@@ -473,7 +471,6 @@ struct TabBarView: View {
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
-        .help("标签组选项")
         .popover(isPresented: $isRenamingGroup, arrowEdge: .bottom) {
             VStack(spacing: 10) {
                 Text("重命名标签组")
