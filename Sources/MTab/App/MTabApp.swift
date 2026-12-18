@@ -127,6 +127,10 @@ extension MTabAppDelegate: NSMenuDelegate {
         capture.target = self
         menu.addItem(capture)
 
+        let recover = NSMenuItem(title: "找回角落隐藏窗口", action: #selector(recoverCornerWindows), keyEquivalent: "")
+        recover.target = self
+        menu.addItem(recover)
+
         if !manager.groups.isEmpty {
             menu.addItem(.separator())
             for group in manager.groups {
@@ -156,6 +160,10 @@ extension MTabAppDelegate: NSMenuDelegate {
 
     @objc private func captureActiveWindow() {
         manager.handleCaptureActiveWindowShortcut()
+    }
+
+    @objc private func recoverCornerWindows() {
+        manager.recoverCornerParkedWindows()
     }
 
     @objc private func focusGroupMenuAction(_ sender: NSMenuItem) {

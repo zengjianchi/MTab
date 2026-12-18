@@ -46,11 +46,11 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         for group in groups {
             for (idx, tab) in group.tabs.enumerated() {
                 unhideIfNeeded(pid: tab.pid)
-                if let ax = tab.axElement {
+                if let ax = AccessibilityService.axWindow(for: tab.cgWindowID, pid: tab.pid) ?? tab.axElement {
                     if AccessibilityService.isMinimized(ax) {
                         AccessibilityService.setMinimized(false, of: ax)
                     }
-                    if group.backdropMode == .cornerHide && tab.id != group.activeTab?.id {
+                    if group.isMinimized || group.backdropMode == .cornerHide || tab.id != group.activeTab?.id {
                         let cascade = CGPoint(
                             x: group.windowAnchorAX.x + CGFloat(idx * 24),
                             y: group.windowAnchorAX.y + CGFloat(idx * 24)
@@ -530,7 +530,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
                 guard let self else { return }
                 self.syncFocusFromSystem(fromActivation: true)
                 if let activatedPID,
-                   self.groups.contains(where: { $0.isMinimized && $0.activeTab?.pid == activatedPID }) {
+                   self.groups.contains(where: { $0.isMinimized && $0.tabs.contains(where: { $0.pid == activatedPID }) }) {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { [weak self] in
                         self?.syncFocusFromSystem(fromActivation: true)
                     }
@@ -631,6 +631,9 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
             if let matchedGroup = groups.first(where: { $0.contains(cgWindowID: focused.cgWindowID) }) {
                 if matchedGroup.isMinimized {
                     if fromActivation {
+                        if let clickedTab = matchedGroup.tabs.first(where: { $0.cgWindowID == focused.cgWindowID }) {
+                            matchedGroup.activeTabID = clickedTab.id
+                        }
                         restoreGroup(id: matchedGroup.id)
                     }
                     return
@@ -724,6 +727,33 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
 
         let group = targetGroupForShortcut() ?? createGroup()
         addWindow(cgWindowID: focused.cgWindowID, pid: focused.pid, to: group, activate: true, snapToGroupAnchor: false)
+    }
+
+    public func recoverCornerParkedWindows() {
+        let external = WindowDiscoveryService.listExternalWindows(excludingWindowIDs: managedWindowIDs)
+        let screenFramesAX = NSScreen.screens.map { ScreenGeometry.axRect(fromCocoaRect: $0.frame) }
+        guard let mainVisible = NSScreen.main?.visibleFrame ?? NSScreen.screens.first?.visibleFrame else { return }
+        let mainAX = ScreenGeometry.axRect(fromCocoaRect: mainVisible)
+
+        var recoveredCount = 0
+        for win in external {
+            let isAtCorner = screenFramesAX.contains { screenAX in
+                win.boundsAX.origin.x >= screenAX.maxX - 90 ||
+                win.boundsAX.origin.y >= screenAX.maxY - 90 ||
+                win.boundsAX.origin.x <= screenAX.minX - win.boundsAX.width + 90
+            }
+            guard isAtCorner,
+                  let ax = AccessibilityService.axWindow(for: win.cgWindowID, pid: win.pid) else {
+                continue
+            }
+            let target = CGPoint(
+                x: mainAX.minX + 120 + CGFloat(recoveredCount * 28),
+                y: mainAX.minY + 80 + CGFloat(recoveredCount * 28)
+            )
+            AccessibilityService.setPosition(target, of: ax)
+            AccessibilityService.raiseAndActivate(ax, pid: win.pid)
+            recoveredCount += 1
+        }
     }
 
     public func handleNewGroupShortcut() {
