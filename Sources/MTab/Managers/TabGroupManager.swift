@@ -188,7 +188,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
         for (idx, tab) in group.tabs.enumerated() {
             observers.removeValue(forKey: tab.cgWindowID)
             unhideIfNeeded(pid: tab.pid)
-            if let ax = tab.axElement {
+            if let ax = AccessibilityService.axWindow(for: tab.cgWindowID, pid: tab.pid) ?? tab.axElement {
                 if AccessibilityService.isMinimized(ax) {
                     AccessibilityService.setMinimized(false, of: ax)
                 }
@@ -712,7 +712,8 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
                     if let t = AccessibilityService.title(of: ax), !t.isEmpty, t != tab.title {
                         tab.title = t
                     }
-                    if tab.id == group.activeTab?.id,
+                    if !group.isMinimized,
+                       tab.id == group.activeTab?.id,
                        Date() >= (suppressAXSyncUntil[group.id] ?? .distantPast),
                        !(panelControllers[group.id]?.isActivelyDragging ?? false) {
                         syncActiveWindowGeometryIfChanged(tab: tab, ax: ax, in: group)
@@ -1065,7 +1066,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
                 if interactive {
                     showUpdateInfoAlert(
                         title: "已是最新版本",
-                        message: "当前 MTab v\(current) 已经是最新版本。"
+                        message: "当前 v\(current) 已是最新版本。"
                     )
                 }
             }
@@ -1073,7 +1074,7 @@ public final class TabGroupManager: ObservableObject, GlobalEventMonitorDelegate
             if interactive {
                 showUpdateErrorAlert(
                     title: "检查更新失败",
-                    message: "无法连接到 GitHub Releases，请检查网络或手动前往发布页查看。",
+                    message: "网络连接失败，请稍后重试或前往发布页下载。",
                     releaseURL: UpdateService.releasesPageURL
                 )
             }

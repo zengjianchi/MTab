@@ -56,15 +56,15 @@ public enum UpdateInstallerError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .noInstallAsset:
-            return "该版本未附带可自动安装的安装包。"
+            return "该版本未提供自动安装包。"
         case .downloadFailed(let detail):
-            return "下载安装包失败：\(detail)"
+            return "下载失败：\(detail)"
         case .extractFailed(let detail):
-            return "解压安装包失败：\(detail)"
+            return "解压失败：\(detail)"
         case .invalidAppBundle:
-            return "安装包中未找到有效的 MTab.app。"
+            return "未找到有效的 MTab.app。"
         case .targetNotWritable(let path):
-            return "没有目录写入权限（\(path)），请前往发布页手动安装。"
+            return "无写入权限（\(path)），请手动安装。"
         }
     }
 }
@@ -136,6 +136,7 @@ public enum UpdateService {
 
     public static func checkForUpdates(currentVersion: String = currentAppVersion) async throws -> UpdateCheckResult {
         var request = URLRequest(url: latestReleaseAPIURL)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         request.timeoutInterval = 10
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("MTab/\(currentVersion)", forHTTPHeaderField: "User-Agent")

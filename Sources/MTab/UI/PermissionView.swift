@@ -31,15 +31,15 @@ struct PermissionView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("需要「设备控制和数据访问」权限")
                         .font(.title3.bold())
-                    Text("旧版 macOS 称「辅助功能」，用于窗口对齐与快捷键切换")
+                    Text("用于对齐窗口与快捷键切换")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("请在「系统设置 → 隐私与安全性 → 设备控制和数据访问」中开启 MTab。")
-                Text("如已有旧记录仍提示，先点「-」移除再重新添加本应用。")
+                Text("请在「系统设置 → 隐私与安全性 → 设备控制和数据访问」（旧版称「辅助功能」）中开启 MTab。")
+                Text("若已开启仍提示，先点「-」移除再重新添加。")
                 Text(Bundle.main.bundlePath)
                     .font(.caption)
                     .foregroundStyle(.secondary)

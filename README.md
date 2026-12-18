@@ -19,7 +19,8 @@
 - **浏览器式流畅交互**：
   - 焦点在标签组内时支持 `⌃Tab` / `⌃⇧Tab` 循环切换与 `⌃1`~`⌃9` 直切指定标签；离开组外自动交还系统原有快捷键，不抢占 Chrome / VS Code。
   - 标签栏支持平滑弹性拖拽重排，上下拖出 `48pt` 或点击 `✕` 即可移出分组（**不会关闭原应用窗口**）。
-- **零进程注入**：仅通过 macOS 官方辅助功能 API（`AXUIElement`）与 `CGEventTap` 实现，不联网、不注入目标进程，不触发游戏反作弊。
+- **零进程注入**：仅通过 macOS 官方辅助功能 API（`AXUIElement`）与 `CGEventTap` 实现，不注入目标进程，不触发游戏反作弊（仅在检查更新时请求 GitHub Releases，不上传任何本地数据）。
+- **应用内一键更新**：支持在状态栏或标签栏 `•••` 菜单检查 GitHub Releases 新版本，应用内自动下载并重启完成升级。
 - **角落瞬藏切换**：非当前标签会自动停靠到屏幕外角隐藏，0 动画瞬切且同进程多开也可单窗独立隐藏。
 
 ---
@@ -43,7 +44,7 @@
 
 ### 方式一：从 GitHub Releases 下载（推荐）
 
-1. 前往仓库右侧 **Releases** 页面下载最新的 `MTab-1.0.0-macOS.dmg`（或 `.zip`）。
+1. 前往仓库右侧 **Releases** 页面下载最新的 `MTab-1.0.2-macOS.dmg`（或 `.zip`）。
 2. 双击 `.dmg` 将 `MTab.app` 拖入 **应用程序（Applications）** 文件夹。
 3. 由于开源发布包未经过 Apple 公证，首次打开如提示“无法验证开发者”，请在终端运行一次：
    ```bash
@@ -68,7 +69,7 @@ swift test
 
 ```bash
 chmod +x scripts/build_app.sh
-./scripts/build_app.sh release 1.0.0
+./scripts/build_app.sh release 1.0.2
 
 # 安装到应用程序目录
 rm -rf /Applications/MTab.app

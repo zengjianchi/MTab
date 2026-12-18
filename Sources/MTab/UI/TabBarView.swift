@@ -254,7 +254,13 @@ struct TabBarView: View {
         }
         Button("移到新建标签组") {
             let newGroup = manager.createGroup()
-            manager.addWindow(cgWindowID: tab.cgWindowID, pid: tab.pid, to: newGroup, activate: true)
+            manager.addWindow(
+                cgWindowID: tab.cgWindowID,
+                pid: tab.pid,
+                to: newGroup,
+                activate: true,
+                snapToGroupAnchor: false
+            )
         }
     }
 

@@ -22,7 +22,7 @@ struct WindowPickerPopover: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                Text("选择窗口并入「\(group.name)」")
+                Text("添加到「\(group.name)」")
                     .font(.headline)
                 Spacer()
                 Button {
@@ -39,10 +39,10 @@ struct WindowPickerPopover: View {
 
             if !manager.hasAccessibilityPermission {
                 VStack(spacing: 6) {
-                    Text("需要先在「隐私与安全性 → 设备控制和数据访问」中授权")
+                    Text("未开启窗口控制权限")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Button("前往系统设置授权") {
+                    Button("打开系统设置") {
                         AccessibilityService.openAccessibilitySettings()
                     }
                     .buttonStyle(.borderedProminent)

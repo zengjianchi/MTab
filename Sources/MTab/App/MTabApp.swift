@@ -117,7 +117,7 @@ extension MTabAppDelegate: NSMenuDelegate {
 
         if !manager.hasAccessibilityPermission {
             let perm = NSMenuItem(
-                title: "⚠️ 未授予设备控制权限（点击授权）",
+                title: "⚠️ 未开启权限，点击设置",
                 action: #selector(openPermissions),
                 keyEquivalent: ""
             )
