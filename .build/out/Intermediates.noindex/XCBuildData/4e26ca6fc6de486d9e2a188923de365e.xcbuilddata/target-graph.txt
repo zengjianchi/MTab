@@ -1,0 +1,10 @@
+Target dependency graph (4 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'MTabCore-product' in project 'MTab'
+➜ Explicit dependency on target 'MTab-product' in project 'MTab'
+➜ Explicit dependency on target 'MTabCore' in project 'MTab'
+Target 'MTab-product' in project 'MTab'
+➜ Explicit dependency on target 'MTabCore' in project 'MTab'
+Target 'MTabCore-product' in project 'MTab'
+➜ Explicit dependency on target 'MTabCore' in project 'MTab'
+Target 'MTabCore' in project 'MTab' (no dependencies)

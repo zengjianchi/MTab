@@ -1,0 +1,41 @@
+{
+  "" : {
+    "const-values" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary.swiftconstvalues",
+    "dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary.d",
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary.dia",
+    "emit-module-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary-emit-module.dia",
+    "pch" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/MTabCore-primary.swiftdeps"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabGroup.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabGroup.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabGroup.o"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabItem.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabItem.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/TabItem.o"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/AccessibilityService.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/AccessibilityService.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/AccessibilityService.o"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/GlobalEventMonitor.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/GlobalEventMonitor.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/GlobalEventMonitor.o"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/WindowDiscoveryService.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/WindowDiscoveryService.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/WindowDiscoveryService.o"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift" : {
+    "index-unit-output-path" : "/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/ScreenGeometry.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/ScreenGeometry.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTabCore-t.build/Objects-normal/arm64/ScreenGeometry.o"
+  }
+}

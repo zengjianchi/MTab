@@ -1,0 +1,4 @@
+module MTabCore {
+header "MTabCore-Swift.h"
+export *
+}

@@ -1,0 +1,909 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.xctest/Contents/MacOS/MTabPackageTests",
+      "coverageBinaryPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.xctest/Contents/MacOS/MTabPackageTests",
+      "packagePath" : "/Users/zengjianchi/code/MTab",
+      "productName" : "MTabPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.MTab-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/sources",
+      "importPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/App/MTabApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/Managers/TabGroupManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/MergeTargetOverlay.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/PermissionView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabGroupPanelController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/WindowPickerPopover.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "MTab",
+      "moduleOutputPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTab.swiftmodule",
+      "objects" : [
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/MTabApp.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/TabGroupManager.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/MergeTargetOverlay.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/PermissionView.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/TabBarView.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/TabGroupPanelController.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/WindowPickerPopover.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "MTab_main",
+        "-swift-version",
+        "5",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "mtab"
+      ],
+      "outputFileMapPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTab.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/zengjianchi/code/MTab/Sources/MTab/App/MTabApp.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/Managers/TabGroupManager.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/UI/MergeTargetOverlay.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/UI/PermissionView.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabBarView.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabGroupPanelController.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTab/UI/WindowPickerPopover.swift"
+      ],
+      "tempsPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.MTabCore-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/sources",
+      "importPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "MTabCore",
+      "moduleOutputPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCore.swiftmodule",
+      "objects" : [
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/include/MTabCore-Swift.h",
+        "-swift-version",
+        "5",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "mtab"
+      ],
+      "outputFileMapPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCore.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift",
+        "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift"
+      ],
+      "tempsPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.MTabCoreTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/sources",
+      "importPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "MTabCoreTests",
+      "moduleOutputPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCoreTests.swiftmodule",
+      "objects" : [
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests.swift.o",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "mtab"
+      ],
+      "outputFileMapPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCoreTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift",
+        "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift"
+      ],
+      "tempsPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.MTabPackageTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/sources",
+      "importPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabCoreTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "MTabPackageTests",
+      "moduleOutputPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/include/MTabPackageTests-Swift.h",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "mtab"
+      ],
+      "outputFileMapPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules/MTabPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "MTab" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "MTab",
+      "-package-name",
+      "mtab",
+      "-c",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/App/MTabApp.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/Managers/TabGroupManager.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/UI/MergeTargetOverlay.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/UI/PermissionView.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabBarView.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabGroupPanelController.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTab/UI/WindowPickerPopover.swift",
+      "-I",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "MTab_main",
+      "-swift-version",
+      "5",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "mtab",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "MTabCore" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "MTabCore",
+      "-package-name",
+      "mtab",
+      "-c",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift",
+      "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift",
+      "-I",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/include/MTabCore-Swift.h",
+      "-swift-version",
+      "5",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "mtab",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "MTabCoreTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "MTabCoreTests",
+      "-package-name",
+      "mtab",
+      "-c",
+      "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift",
+      "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift",
+      "-I",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "mtab",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "MTabPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "MTabPackageTests",
+      "-package-name",
+      "mtab",
+      "-c",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/include/MTabPackageTests-Swift.h",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "mtab",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "MTab" : [
+      "MTabCore"
+    ],
+    "MTabCore" : [
+
+    ],
+    "MTabCoreTests" : [
+      "MTabCore"
+    ],
+    "MTabPackageTests" : [
+      "MTabCoreTests",
+      "MTabCore"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : [
+      {
+
+      }
+    ]
+  },
+  "writeCommands" : {
+    "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/App/MTabApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/Managers/TabGroupManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/MergeTargetOverlay.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/PermissionView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/TabGroupPanelController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTab/UI/WindowPickerPopover.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTab.build/sources"
+    },
+    "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/sources"
+    },
+    "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/sources"
+    },
+    "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/sources"
+    },
+    "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

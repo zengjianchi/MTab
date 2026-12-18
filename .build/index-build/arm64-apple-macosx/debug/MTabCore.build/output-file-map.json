@@ -1,0 +1,41 @@
+{
+  "": {
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/primary.swiftdeps"
+  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabGroup.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabGroup.dia"  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Models/TabItem.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/TabItem.dia"  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/AccessibilityService.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/AccessibilityService.dia"  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/GlobalEventMonitor.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/GlobalEventMonitor.dia"  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Services/WindowDiscoveryService.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/WindowDiscoveryService.dia"  },
+  "/Users/zengjianchi/code/MTab/Sources/MTabCore/Utilities/ScreenGeometry.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCore.build/ScreenGeometry.dia"  }
+}

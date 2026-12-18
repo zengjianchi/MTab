@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:MTab}",
+            "name": "Debug MTab",
+            "target": "MTab",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug MTab"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:MTab}",
+            "name": "Release MTab",
+            "target": "MTab",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release MTab"
+        }
+    ]
+}

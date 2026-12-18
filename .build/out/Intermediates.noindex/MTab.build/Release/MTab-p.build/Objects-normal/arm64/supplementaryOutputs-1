@@ -1,0 +1,11 @@
+{
+  "/Users/zengjianchi/code/MTab/Sources/MTab/App/MTabApp.swift" : {
+    "abi-baseline-json" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab.abi.json",
+    "const-values" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab-primary.swiftconstvalues",
+    "dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab-primary.d",
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab-primary.dia",
+    "swiftdoc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab.swiftdoc",
+    "swiftmodule" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab.swiftmodule",
+    "swiftsourceinfo" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Release/MTab-p.build/Objects-normal/arm64/MTab.swiftsourceinfo"
+  }
+}

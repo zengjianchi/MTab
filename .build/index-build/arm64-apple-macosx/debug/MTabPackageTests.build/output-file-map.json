@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabPackageTests.build/runner.dia"  }
+}

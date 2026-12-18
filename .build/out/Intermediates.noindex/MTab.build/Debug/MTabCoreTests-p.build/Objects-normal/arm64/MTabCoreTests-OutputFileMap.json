@@ -1,0 +1,39 @@
+{
+  "" : {
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/MTabCoreTests-primary.dia",
+    "emit-module-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/MTabCoreTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/MTabCoreTests-primary-emit-module.dia",
+    "pch" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/MTabCoreTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/MTabCoreTests-primary.swiftdeps"
+  },
+  "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift" : {
+    "const-values" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.swiftconstvalues",
+    "dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.d",
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.dia",
+    "index-unit-output-path" : "/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.o",
+    "swift-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests.swiftdeps",
+    "swiftmodule" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/ScreenGeometryTests~partial.swiftmodule"
+  },
+  "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift" : {
+    "const-values" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.swiftconstvalues",
+    "dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.d",
+    "diagnostics" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.dia",
+    "index-unit-output-path" : "/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.o",
+    "llvm-bc" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.bc",
+    "object" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.o",
+    "swift-dependencies" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests.swiftdeps",
+    "swiftmodule" : "/Users/zengjianchi/code/MTab/.build/out/Intermediates.noindex/MTab.build/Debug/MTabCoreTests-p.build/Objects-normal/arm64/TabGroupLogicTests~partial.swiftmodule"
+  }
+}

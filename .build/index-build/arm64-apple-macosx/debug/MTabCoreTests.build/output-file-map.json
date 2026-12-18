@@ -1,0 +1,17 @@
+{
+  "": {
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/primary.swiftdeps"
+  },
+  "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/ScreenGeometryTests.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/ScreenGeometryTests.dia"  },
+  "/Users/zengjianchi/code/MTab/Tests/MTabCoreTests/TabGroupLogicTests.swift": {
+    "dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests.d",
+    "object": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests.swift.o",
+    "swiftmodule": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests.swiftdeps",
+    "diagnostics": "/Users/zengjianchi/code/MTab/.build/index-build/arm64-apple-macosx/debug/MTabCoreTests.build/TabGroupLogicTests.dia"  }
+}
